@@ -33,3 +33,10 @@ Baza de date: PostgreSQL (via Flask-SQLAlchemy)
 Autentificare: Flask-Session, Werkzeug
 
 Identificatori: UUID pentru securizarea ID-urilor in URL-uri
+
+Structura Bazei de Date
+User: Stocheaza informatiile despre utilizatori, parolele hash-uite si rolurile.
+
+Artwork: Contine detaliile despre lucrarile de arta, pretul si legatura cu artistul.
+
+Message: Gestioneaza interactiunile dintre utilizatori (expeditor, destinatar, continut).
