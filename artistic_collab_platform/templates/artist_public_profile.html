@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h1 class="mb-4">Profilul public al lui {{ artist.username }}</h1>
+        <p class="lead">Rol: {{ artist.role.capitalize() }}</p>
+        {# Aici poți adăuga o scurtă biografie dacă ai un câmp 'bio' în modelul User #}
+        {# <p>{{ artist.bio }}</p> #}
+
+        <h3 class="mt-5">Creațiile Artistului:</h3>
+        {% if artworks %}
+            <div class="row">
+                {% for artwork in artworks %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            {% if artwork.image_url %}
+                                <img src="{{ artwork.image_url }}" class="card-img-top" alt="{{ artwork.title }}" style="height: 200px; object-fit: cover;">
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title"><a href="{{ url_for('artwork_details', artwork_id=artwork.id) }}">{{ artwork.title }}</a></h5>
+                                <p class="card-text">{{ artwork.description[:100] }}...</p>
+                                <p class="card-text"><strong>Preț:</strong> {{ "%.2f"|format(artwork.price) }} RON</p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Acest artist nu a adăugat încă nicio creație.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

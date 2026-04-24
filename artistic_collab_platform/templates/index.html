@@ -1,0 +1,43 @@
+{% extends "base.html" %} {# Această pagină extinde layout-ul de bază #}
+
+{% block content %}
+<div class="jumbotron text-center">
+    <h1 class="display-4">Bine ai venit pe Platforma de Colaborare pentru Artiști!</h1>
+    <p class="lead">Un loc unde artiștii își pot expune lucrările, colabora și vinde creații.</p>
+    {% if not g.current_user %} {# Afișează butonul de înregistrare doar dacă nu ești autentificat #}
+        <a href="{{ url_for('register') }}" class="btn btn-lg btn-primary">Înregistrează-te acum!</a>
+    {% endif %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-8 offset-md-2">
+        <h2>Ultimele creații adăugate:</h2>
+        {% if artworks %}
+            <div class="row">
+                {% for artwork in artworks %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            {% if artwork.image_url %}
+                                <img src="{{ artwork.image_url }}" class="card-img-top" alt="{{ artwork.title }}" style="height: 200px; object-fit: cover;">
+                            {% endif %}
+                            <div class="card-body">
+                               <h5 class="card-title"><a href="{{ url_for('artwork_details', artwork_id=artwork.id) }}">{{ artwork.title }}</a></h5>
+                                <p class="card-text">{{ artwork.description[:100] }}...</p> {# Afișează doar primele 100 de caractere din descriere #}
+                                <p class="card-text"><strong>Preț:</strong> {{ "%.2f"|format(artwork.price) }} RON</p>
+                                {% set artist = find_user_by_id(artwork.user_id) %} {# Găsește artistul creației #}
+                                {% if artist %}
+                                    <p class="card-text"><small class="text-muted">de <a href="{{ url_for('artist_public_profile', user_id=artist.id) }}">{{ artist.username }}</a></small>
+                                {% endif %}
+                                {# Adaugă un link către pagina de detalii a creației, dacă vrei #}
+                                {# <a href="{{ url_for('artwork_details', artwork_id=artwork.id) }}" class="btn btn-sm btn-outline-primary">Vezi detalii</a> #}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Nu există creații încă. Fii primul care adaugă!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

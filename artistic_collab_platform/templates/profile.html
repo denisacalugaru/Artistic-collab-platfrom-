@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h1 class="mb-4">Profilul lui {{ user.username }} ({{ user.role.capitalize() }})</h1>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+
+        {% if user.role == 'artist' %}
+            <h3 class="mt-5">Creațiile mele:</h3>
+            {% if artworks %}
+                <div class="row">
+                    {% for artwork in artworks %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                {% if artwork.image_url %}
+                                    <img src="{{ artwork.image_url }}" class="card-img-top" alt="{{ artwork.title }}" style="height: 200px; object-fit: cover;">
+                                {% endif %}
+                               <div class="card-body">
+    <h5 class="card-title">{{ artwork.title }}</h5>
+    <p class="card-text">{{ artwork.description[:100] }}...</p>
+    <p class="card-text"><strong>Preț:</strong> {{ "%.2f"|format(artwork.price) }} RON</p>
+
+    {# Buton pentru ștergere, vizibil doar dacă ești proprietarul profilului #}
+    {% if g.current_user and g.current_user.id == user.id %}
+      {# templates/profile.html - în interiorul blocului {% if g.current_user and g.current_user.id == user.id %} #}
+<form action="{{ url_for('delete_artwork', artwork_id=artwork.id) }}" method="post" style="display:inline;">
+    <button type="submit" class="btn btn-sm btn-danger mt-2 delete-artwork-btn" 
+            data-artwork-title="{{ artwork.title | e }}"> {# Aici am eliminat onclick și am adăugat clasa și data-atributul #}
+        Șterge
+    </button>
+</form>
+        {# Aici poți adăuga și un buton de Editare dacă vrei să-l implementăm mai târziu #}
+        {# <a href="{{ url_for('edit_artwork', artwork_id=artwork.id) }}" class="btn btn-sm btn-warning mt-2 me-2">Editează</a> #}
+    {% endif %}
+</div>
+
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Nu ai încă creații adăugate.</p>
+            {% endif %}
+            <a href="{{ url_for('create_artwork') }}" class="btn btn-success mt-3">Adaugă o nouă creație</a>
+        {% elif user.role == 'buyer' %}
+            <p>Ești un cumpărător. Explorează galeria și găsește lucrări noi!</p>
+            <a href="{{ url_for('index') }}" class="btn btn-info mt-3">Explorează Creații</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

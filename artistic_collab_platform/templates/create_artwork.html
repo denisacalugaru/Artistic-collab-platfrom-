@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h1 class="mb-4">Adaugă o creație nouă</h1>
+        <form action="{{ url_for('create_artwork') }}" method="post">
+            <div class="mb-3">
+                <label for="title" class="form-label">Titlu</label>
+                <input type="text" class="form-control" id="title" name="title" required>
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Descriere</label>
+                <textarea class="form-control" id="description" name="description" rows="5"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="price" class="form-label">Preț (RON)</label>
+                <input type="number" class="form-control" id="price" name="price" step="0.01" required>
+            </div>
+            <div class="mb-3">
+                <label for="image_url" class="form-label">URL imagine</label>
+                <input type="url" class="form-control" id="image_url" name="image_url" placeholder="https://exemplu.com/imagine.jpg">
+            </div>
+            <button type="submit" class="btn btn-primary">Adaugă creația</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h1 class="card-title">{{ artwork.title }}</h1>
+                <h6 class="card-subtitle text-muted">de <a href="{{ url_for('artist_public_profile', user_id=artist.id) }}">{{ artist.username }}</a></h6>
+            </div>
+            <div class="card-body text-center">
+                {% if artwork.image_url %}
+                    <img src="{{ artwork.image_url }}" class="img-fluid rounded mb-3" alt="{{ artwork.title }}" style="max-height: 500px; object-fit: contain;">
+                {% endif %}
+                <p class="card-text lead">{{ artwork.description }}</p>
+                <hr>
+                <h4 class="card-text"><strong>Preț:</strong> {{ "%.2f"|format(artwork.price) }} RON</h4>
+
+                {% if g.current_user and g.current_user.id != artwork.user_id %}
+                    <a href="{{ url_for('add_to_cart', artwork_id=artwork.id) }}" class="btn btn-success btn-lg mt-3">Adaugă în Coș</a>
+                    <p class="text-muted mt-2">Funcționalitate de cumpărare</p>
+                {% elif g.current_user and g.current_user.id == artwork.user_id %}
+                    <p class="text-muted mt-3">Aceasta este creația ta.</p>
+                    <a href="{{ url_for('edit_artwork', artwork_id=artwork.id) }}" class="btn btn-warning mt-3 me-2">Editează</a> 
+                     <a href="{{ url_for('delete_artwork', artwork_id=artwork.id) }}" class="btn btn-danger mt-3" onclick="return confirm('Ești sigur că vrei să ștergi această creație?');">Șterge</a>
+                {% else %}
+                    <p class="text-muted mt-3">Pentru a cumpăra, te rog să te autentifici sau să te înregistrezi ca și cumpărător.</p>
+                {% endif %}
+            </div>
+            <div class="card-footer text-muted">
+                Adăugat la {{ artwork.created_at.strftime('%d %b %Y') }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

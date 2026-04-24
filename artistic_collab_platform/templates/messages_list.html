@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h1 class="mb-4">Mesajele Tale</h1>
+        <p class="lead">Selectează un utilizator pentru a începe o conversație:</p>
+        <ul class="list-group">
+            {% for other_user in all_other_users %}
+                <li class="list-group-item">
+                    <a href="{{ url_for('conversation', receiver_id=other_user.id) }}">{{ other_user.username }}</a>
+                </li>
+            {% else %}
+                <li class="list-group-item text-muted">Nu există alți utilizatori pe platformă cu care să conversezi.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

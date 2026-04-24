@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 offset-md-1">
+        <h1 class="mb-4">Rezultate căutare pentru "{{ query }}"</h1>
+
+        {% if results %}
+            <div class="row">
+                {% for artwork in results %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            {% if artwork.image_url %}
+                                <img src="{{ artwork.image_url }}" class="card-img-top" alt="{{ artwork.title }}" style="height: 200px; object-fit: cover;">
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title"><a href="{{ url_for('artwork_details', artwork_id=artwork.id) }}">{{ artwork.title }}</a></h5>
+                                <p class="card-text">{{ artwork.description[:100] }}...</p>
+                                <p class="card-text"><strong>Preț:</strong> {{ "%.2f"|format(artwork.price) }} RON</p>
+                                <p class="card-text"><small class="text-muted">de <a href="{{ url_for('artist_public_profile', user_id=artwork.author.id) }}">{{ artwork.author.username }}</a></small></p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-warning" role="alert">
+                Nu s-au găsit rezultate pentru "{{ query }}".
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

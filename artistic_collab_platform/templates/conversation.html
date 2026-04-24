@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h1 class="mb-4">Conversație cu {{ receiver.username }}</h1>
+
+        <div class="messages-box border p-3 mb-3" style="max-height: 400px; overflow-y: auto;">
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="message mb-2 {% if msg.sender_id == g.current_user.id %}text-end{% endif %}">
+                        <span class="badge {% if msg.sender_id == g.current_user.id %}bg-primary{% else %}bg-secondary{% endif %}">
+                            {% if msg.sender_id == g.current_user.id %}Tu{% else %}{{ msg.sender.username }}{% endif %}
+                        </span>
+                        <p class="d-inline-block p-2 rounded {% if msg.sender_id == g.current_user.id %}bg-light text-dark{% else %}bg-info text-white{% endif %}">
+                            {{ msg.content }}
+                        </p>
+                        <small class="text-muted d-block">{{ msg.timestamp.strftime('%H:%M - %d %b') }}</small>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">Încă nu există mesaje în această conversație.</p>
+            {% endif %}
+        </div>
+
+        <form action="{{ url_for('conversation', receiver_id=receiver.id) }}" method="post" class="mt-4">
+            <div class="input-group">
+                <textarea class="form-control" name="content" rows="2" placeholder="Scrie mesajul tău..." required></textarea>
+                <button class="btn btn-primary" type="submit">Trimite</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

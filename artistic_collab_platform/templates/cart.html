@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h1 class="mb-4">Coșul tău de Cumpărături</h1>
+        {% if cart_items %}
+            <ul class="list-group mb-4">
+                {% for item in cart_items %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1"><a href="{{ url_for('artwork_details', artwork_id=item.id) }}">{{ item.title }}</a></h5>
+                            <small class="text-muted">{{ "%.2f"|format(item.price) }} RON</small>
+                        </div>
+                        <a href="{{ url_for('remove_from_cart', artwork_id=item.id) }}" class="btn btn-sm btn-outline-danger">Elimină</a>
+                    </li>
+                {% endfor %}
+            </ul>
+            <div class="text-end mb-4">
+                <h3>Total: {{ "%.2f"|format(total_price) }} RON</h3>
+                <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-lg mt-3">Finalizează Comanda</a>
+            </div>
+        {% else %}
+            <div class="alert alert-info" role="alert">
+                Coșul tău este gol. <a href="{{ url_for('index') }}">Explorează creații</a>.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
